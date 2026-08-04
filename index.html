@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An experiment-planning demo inspired by the Bush Lab's work on actomyosin contractility, cadherin adhesion, and upper-lip fusion.">
+  <title>Exploratory Analyses Inspired by the Bush Lab</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <main class="page">
+    <h1>Exploratory Analyses Inspired by the Bush Lab</h1>
+    <div class="byline">
+      Cathy Liu · Developmental biology &amp; experimental planning · <a href="mailto:cathyliu014@gmail.com">cathyliu014@gmail.com</a><br>
+      Prepared for the Bush Lab, University of California San Francisco<br>
+      Personal exploratory project, August 2026
+    </div>
+
+    <nav class="section-nav" aria-label="Demo sections">
+      <a href="#motivation">Motivation</a>
+      <a href="#a1">Stress-test planner</a>
+      <a href="#a2">Evidence map</a>
+      <a href="#relevance">Relevance</a>
+    </nav>
+
+    <p>The Bush Lab's newest tissue-fusion study links patterned actomyosin force to a heightened requirement for cadherin-based adhesion during upper-lip formation. The paper provides strong mechanistic anchors, but the next experiment still depends on whether the priority is force generation, junctional reinforcement, combined cadherin dosage, or human-variant validation.</p>
+    <p>I built a small experiment-planning tool that turns those reported findings into model-specific pilot designs. Each selection changes the perturbation, orthogonal controls, readouts, and the outcome that would distinguish a mechanical failure from a general loss of tissue health.</p>
+
+    <hr id="motivation">
+    <section aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <p>This is a structured reading of Teng et al. (JCB, 2026), not a reanalysis of raw images. Choose a mechanism and a mouse-explant or human-iPSC route. The planner maps the source evidence to a staged pilot and keeps reported observations separate from Cathy's proposed experiment logic.</p>
+    </section>
+
+    <hr id="a1">
+    <section aria-labelledby="analysis-one-heading">
+      <h2 id="analysis-one-heading">Analysis 1 — Plan a discriminating fusion stress test</h2>
+      <div class="experiment">
+        <div class="exp-label">Method</div>
+        <div class="exp-title">Mechanism-to-pilot translation</div>
+        <p>Select the uncertainty the lab wants to resolve, then switch model systems. The plan prioritizes a primary dynamic readout, an orthogonal validation, and a pre-specified decision rule.</p>
+      </div>
+
+      <div class="panel">
+        <form class="searchbar" id="target-form">
+          <label for="target-select">Mechanistic question</label>
+          <select id="target-select" aria-label="Mechanistic question"></select>
+        </form>
+        <fieldset class="system-toggle" id="system-toggle">
+          <legend>Model system</legend>
+          <button type="button" data-system="mouse" aria-pressed="true">Mouse facial explant</button>
+          <button type="button" data-system="human" aria-pressed="false">Human iPSC pilot</button>
+        </fieldset>
+
+        <svg id="hero-viz" class="viz" viewBox="0 0 600 270" role="img" aria-label="Experiment path from perturbation to decision"></svg>
+
+        <div class="plan-grid" aria-live="polite">
+          <div><span>Primary readout</span><strong id="primary-readout"></strong></div>
+          <div><span>Orthogonal check</span><strong id="orthogonal-readout"></strong></div>
+          <div><span>Required controls</span><strong id="required-controls"></strong></div>
+          <div><span>Go / no-go rule</span><strong id="decision-rule"></strong></div>
+        </div>
+
+        <div class="readout" id="readout" aria-live="polite"></div>
+        <figcaption>Reported anchors come from Teng et al., JCB 2026. Proposed pilots are Cathy's interpretation and have not been experimentally validated.</figcaption>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric"><span class="metric-val" id="metric-one">2/3</span><span class="metric-desc" id="metric-one-label">reported source anchor</span></div>
+        <div class="metric"><span class="metric-val" id="metric-two">3</span><span class="metric-desc">live-imaged fusion stages</span></div>
+        <div class="metric"><span class="metric-val" id="metric-three">5</span><span class="metric-desc">human candidate genes reported</span></div>
+      </div>
+    </section>
+
+    <hr id="a2">
+    <section aria-labelledby="analysis-two-heading">
+      <h2 id="analysis-two-heading">Analysis 2 — Put each pilot against the reported evidence</h2>
+      <div class="experiment">
+        <div class="exp-label">Evidence map</div>
+        <div class="exp-title">Four routes to the same fusion bottleneck</div>
+      </div>
+      <div class="panel">
+        <span class="label-inline">Choose an evidence row to load its pilot above</span>
+        <div class="comparison evidence-list" id="comparison"></div>
+      </div>
+      <p>The rows are deliberately not treated as a single dose-response series: they span pharmacology, mouse alleles, adhesion dosage, and human rare-variant observations. Their value is in deciding which axis needs a tightly controlled pilot next.</p>
+    </section>
+
+    <hr id="relevance">
+    <section aria-labelledby="relevance-heading">
+      <h2 id="relevance-heading">Why this matters for the lab</h2>
+      <p>The paper argues that upper-lip fusion is mechanically demanding: actomyosin cables generate force, while reinforced adherens junctions transmit it. A useful follow-up should therefore measure force-linked dynamics and adhesion together, rather than treating cleft penetrance alone as the mechanism. This planner makes that paired-readout logic explicit before animals, imaging time, or a new iPSC line are committed.</p>
+
+      <h2>What I would bring</h2>
+      <p>I would bring practical experience with mammalian cell culture, qPCR, Western blot, flow cytometry, fluorescence microscopy, mouse disease models, IVIS imaging, tissue collection, and reproducible analysis in Python and R. The working planner shows how I connect those skills to staged experimental design, sample tracking, quantitative readouts, and clear go/no-go criteria.</p>
+
+      <h2>Methods note</h2>
+      <p class="methods-note">This demo uses paper-reported values only: actin enrichment at 6, 10, and 16 tail-somite stages; loss of multicellular cables in 2/3 Y-27632-treated samples; cleft lip in 8/8 Ctnnd1 K401M/f conditional mutants; cleft lip in 4/9 compound Cdh3/Cdh1 mutants; and 21 rare protein-altering CDH3 variants among five genes analyzed. It does not infer effect sizes from figure pixels or model a biological adhesion threshold. The human-iPSC route is a proposed validation path, not a model established in this upper-lip paper. No retraction or expression of concern was found in the publisher, PubMed, or PMC records checked August 4, 2026. Sources: <a href="https://rupress.org/jcb/article/225/1/e202503070/278464/Actomyosin-contractility-and-a-threshold-of">primary JCB article</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/41231213/">PubMed record</a>, <a href="https://bush.ucsf.edu/">Bush Lab</a>, and <a href="https://profiles.ucsf.edu/jeffrey.bush">UCSF profile</a>.</p>
+    </section>
+
+    <footer>
+      Cathy Liu · <a href="mailto:cathyliu014@gmail.com">cathyliu014@gmail.com</a> · <a href="tel:+14152163799">415-216-3799</a><br>
+      Epilepsy neurostimulation project, <a href="https://arxiv.org/abs/2606.04339">arXiv:2606.04339</a>
+    </footer>
+  </main>
+
+  <script src="data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
